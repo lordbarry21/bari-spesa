@@ -1,0 +1,102 @@
+@import 'tailwindcss';
+@config "../tailwind.config.js";
+
+@layer base {
+  body {
+    background-color: #0b1326;
+    background-image: radial-gradient(circle at 50% 0%, rgba(78, 222, 163, 0.15) 0%, transparent 50%),
+                      radial-gradient(circle at 100% 100%, rgba(192, 193, 255, 0.1) 0%, transparent 40%);
+    background-attachment: fixed;
+    color: #dae2fd;
+    min-height: max(884px, 100dvh);
+  }
+}
+
+/* Custom CSS Classes from Template */
+.bento-card {
+  background: rgba(23, 31, 51, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.5rem;
+  box-shadow: 0 4px 24px -4px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bento-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px -4px rgba(0, 0, 0, 0.2);
+}
+
+.bento-glow-primary {
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  box-shadow: inset 0 0 40px rgba(16, 185, 129, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.bento-glow-primary::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(circle at top right, rgba(16, 185, 129, 0.2) 0%, transparent 60%);
+  pointer-events: none;
+  animation: pulse-glow 4s infinite alternate;
+}
+
+@keyframes pulse-glow {
+  0% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+.vibe-check-card {
+  background: rgba(49, 49, 192, 0.15);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(192, 193, 255, 0.3);
+  box-shadow: 0 8px 32px rgba(49, 49, 192, 0.2);
+  position: relative;
+}
+
+.vibe-check-card::before {
+  content: '';
+  position: absolute;
+  top: -10px; left: 24px;
+  border-width: 0 10px 10px 10px;
+  border-style: solid;
+  border-color: transparent transparent rgba(192, 193, 255, 0.3) transparent;
+  display: block;
+  width: 0;
+}
+.vibe-check-card::after {
+  content: '';
+  position: absolute;
+  top: -8px; left: 25px;
+  border-width: 0 9px 9px 9px;
+  border-style: solid;
+  border-color: transparent transparent #1c1d3c transparent;
+  display: block;
+  width: 0;
+}
+
+.floating-input {
+  background: rgba(6, 14, 32, 0.85);
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  transition: box-shadow 0.3s ease;
+}
+
+.floating-input:focus-within {
+  box-shadow: 0 -8px 32px rgba(78, 222, 163, 0.2), 0 0 0 1px rgba(78, 222, 163, 0.4);
+}
+
+/* Hide scrollbars */
+::-webkit-scrollbar {
+  display: none;
+}
+* {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
